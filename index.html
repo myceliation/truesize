@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True size and map projections</title>
+<meta name="description" content="Drag countries and states across a Mercator map to see their real size, and compare map projections side by side. No ads, no tracking.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>True size</h1>
+<nav aria-label="Mode">
+<a href="#size" id="nav-size">True size</a>
+<a href="#compare" id="nav-compare">Projections</a>
+</nav>
+</header>
+
+<main id="size">
+<p class="lede">Search for a country or a state, then drag it across the map. The shape changes as it moves, so you see its real area. Tap a country on the map to add it. Drag the empty map to pan. Pinch or scroll to zoom.</p>
+<div class="bar">
+<div class="search">
+<label for="q">Add a country or subdivision</label>
+<input id="q" type="search" autocomplete="off" placeholder="Greenland, Texas, Ontario...">
+<ul id="results" role="listbox" hidden></ul>
+</div>
+<button id="lineup" type="button">Line up on the equator</button>
+<button id="copy" type="button">Copy link</button>
+<button id="reset" type="button">Reset</button>
+</div>
+<div class="work">
+<div id="mapwrap"><canvas id="map" aria-label="Map. Drag shapes to move them."></canvas></div>
+<aside id="side">
+<h2>Shapes</h2>
+<p id="empty">No shapes yet. Add one with the search box.</p>
+<ul id="list"></ul>
+<p class="small">Tick a box to move that shape together with other ticked shapes. The area is the true area on the globe. France includes French Guiana, and the whole shape moves as one piece.</p>
+</aside>
+</div>
+<p id="status" class="small" role="status"></p>
+</main>
+
+<main id="compare" hidden>
+<p class="lede">The same world in several projections. Drag any map to turn the globe. Circles on the globe are drawn in red: where they stay round and equal, the projection keeps shape and area.</p>
+<div class="bar">
+<label>Maps <select id="cn"><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option></select></label>
+<label><input type="checkbox" id="tissot" checked> Show circles (Tissot's indicatrices)</label>
+<label><input type="checkbox" id="linked" checked> Link rotation</label>
+<label><input type="checkbox" id="grat" checked> Grid</label>
+<button id="rot0" type="button">Reset rotation</button>
+<button id="copy2" type="button">Copy link</button>
+</div>
+<div id="panels"></div>
+</main>
+
+<footer>
+<p>Data: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), countries at 1:50m and first-level subdivisions at 1:10m, simplified with mapshaper. Code: <a href="https://d3js.org/">d3</a> and d3-geo-projection (ISC licence), copied into this repository. Areas are computed on a sphere of radius 6371 km from the unsimplified outlines. Source and licence (Viral Public License): <a href="https://github.com/myceliation/true-size">github.com/myceliation/true-size</a>. No ads, no cookies, no tracking.</p>
+</footer>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/d3-geo-projection.min.js"></script>
+<script src="common.js"></script>
+<script src="truesize.js"></script>
+<script src="compare.js"></script>
+<script src="router.js"></script>
+</body>
+</html>

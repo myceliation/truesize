@@ -6,7 +6,7 @@ An ad-free map tool with two modes. It runs in the browser with no server and no
 
 **Projections.** The same world in one, two or four projections, chosen from 25. Drag any map to turn the globe; the maps turn together if rotation is linked. Red circles (Tissot's indicatrices) show how each projection distorts shape and area. Each projection has a short note on what it keeps.
 
-Live page: https://myceliation.github.io/true-size/
+Live page: https://myceliation.github.io/truesize/
 
 ## Data
 
